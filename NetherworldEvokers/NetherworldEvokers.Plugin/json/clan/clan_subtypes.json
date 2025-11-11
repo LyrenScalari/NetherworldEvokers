@@ -1,0 +1,33 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "subtypes": [
+    {
+      "id": "BasicSubtype",
+      "names": {
+        "english": "Basic",
+        "chinese": "示例"
+      }
+    },
+    {
+      "id": "Sub_Spirit",
+      "names": {
+        "english": "Spirit",
+        "chinese": ""
+      }
+    },
+    {
+      "id": "Sub_Shifter",
+      "names": {
+        "english": "Shifter",
+        "chinese": ""
+      }
+    },
+    {
+      "id": "Sub_Oni",
+      "names": {
+        "english": "Oni",
+        "chinese": ""
+      }
+    }
+  ]
+}

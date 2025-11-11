@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/refs/heads/main/schemas/base.json",
+  "cards": [
+    {
+      "id": "SpiritButterfly",
+      "names": {
+        "english": "Butterfly Spirit",
+        "chinese": ""
+      },
+      "card_art": "@Butterfly_Card",
+      "cost": 1,
+      "card_type": "monster",
+      "rarity": "common",
+      "class": "@ClassEvoker",
+      "targets_room": true,
+      "effects": [
+        {
+          "id": "@SpawnButterfly"
+        }
+      ],
+      "lore_tooltips": [
+        {
+          "english": "Ethereal and pretty, these butterflies sap the souls of those they touch.",
+          "chinese": ""
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "Butterfly",
+      "size": 1,
+      "attack_damage": 15,
+      "health": 15,
+      "names": {
+        "english": "Butterfly Spirit",
+        "chinese": "模组锻造者"
+      },
+      "character_art": "@ButterflyChar_Art",
+      "subtypes": [
+        "@Sub_Spirit"
+      ],
+      "triggers": [
+        {
+          "id": "@ButterflyTrigger"
+        }
+      ],
+    
+    "starting_status_effects": [
+            {
+                "status": "captured_soul",
+                "count": 2
+            },
+            {
+                "status": "@aetherial",
+                "count": 1
+            }
+        ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "ButterflyTrigger",
+      "descriptions": {
+        "english": "Apply [effect0.status0.power] <b>Soulburn</b> to the fronmost enemy unit.",
+        "chinese": ""
+      },
+      "trigger": "on_turn_begin",
+      "effects": [
+        {
+          "id": "@PaleWind"
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnButterfly",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@Butterfly"
+    },
+    {
+      "id": "PaleWind",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "front_in_room",
+      "target_team": "heroes",
+      "param_status_effects": [{
+        "status": "@soulburn",
+        "count": 5
+      }]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "Butterfly",
+      "path": "textures/PurpleButterfly.png"
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "Butterfly_Card",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@Butterfly"
+        }
+      }
+    },
+    {
+      "id": "ButterflyChar_Art",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@Butterfly"
+        }
+      }
+    }
+  ]
+}

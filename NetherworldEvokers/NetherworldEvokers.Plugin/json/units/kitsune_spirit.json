@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/refs/heads/main/schemas/base.json",
+  "cards": [
+    {
+      "id": "SpawnKitsune",
+      "names": {
+        "english": "Kitsune Spirit",
+        "chinese": "模组锻造者"
+      },
+      "card_art": "@Kitsune_Card",
+      "cost": 1,
+      "card_type": "monster",
+      "rarity": "common",
+      "class": "@ClassEvoker",
+      "targets_room": true,
+      "effects": [
+        {
+          "id": "@SpawnKitsune"
+        }
+      ],
+      "lore_tooltips": [
+        {
+          "english": "The most basic of netherworld spirits, its gnashing fangs burn the victims soul.",
+          "chinese": ""
+        }
+      ],
+      "pools": [
+        "UnitsAllBanner"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "Kitsune",
+      "size": 1,
+      "attack_damage": 15,
+      "health": 10,
+      "names": {
+        "english": "Kitsune Spirit",
+        "chinese": "模组锻造者"
+      },
+      "character_art": "@KitsuneChar_Art",
+      "subtypes": [
+        "@Sub_Spirit"
+      ],
+      "triggers": [
+        {
+          "id": "@KitsuneTrigger"
+        }
+      ],
+    
+    "starting_status_effects": [
+            {
+                "status": "captured_soul",
+                "count": 3
+            },
+            {
+                "status": "@aetherial",
+                "count": 1
+            },
+            {
+                "status": "multistrike",
+                "count": 1
+            }
+        ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "KitsuneTrigger",
+      "descriptions": {
+        "english": "Apply [effect0.status0.power] [sap] to the frontmost enemy unit.",
+        "chinese": ""
+      },
+      "trigger": "on_turn_begin",
+      "effects": [
+        {
+          "id": "@CursedBite"
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnKitsune",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@Kitsune"
+    },
+    {
+      "id": "CursedBite",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "front_in_room",
+      "target_team": "heroes",
+      "param_status_effects": [{
+        "status": "debuff",
+        "count": 2
+      }]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "Kitsune",
+      "path": "textures/Kitsune.png"
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "Kitsune_Card",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@Kitsune"
+        }
+      }
+    },
+    {
+      "id": "KitsuneChar_Art",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@Kitsune"
+        }
+      }
+    }
+  ]
+}

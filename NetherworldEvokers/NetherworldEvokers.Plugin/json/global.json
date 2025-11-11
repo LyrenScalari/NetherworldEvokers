@@ -1,0 +1,182 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "traits": [
+    {
+      "id": "Consume",
+      "name": "CardTraitExhaustState"
+    }
+  ],
+   "status_effects": [
+    {
+      "id": "aetherial",
+      "class_name": "@StatusEffectAetherialState",
+      "names": {
+        "english": "Aetherial",
+        "chinese": ""
+      },
+      "stackable_names": {
+        "english": "<nobr>Aetherial {0}</nobr>",
+        "chinese": ""
+      },
+      "card_tooltips": {
+        "english": "After combat, loses 1 Soul then if this unit has no Souls it is Consumed triggering Etch.",
+        "chinese": ""
+      },
+      "character_tooltips": {
+        "english": "After combat, loses 1 Soul then if this unit has no Souls it is Consumed triggering Etch.",
+        "chinese": ""
+      },
+      "replacement_texts": {
+        "english": "<b>Aetherial</b>",
+        "chinese": ""
+      },
+      "notifications": {
+        "english": "Aetherial",
+        "chinese": ""
+      },
+      "display_category": "persistent",
+      "trigger_stage": "on_post_room_combat",
+      "is_stackable": false,
+      "is_propagatable": false,
+      "exclude_hero_propagation": false,
+      "param_int": 1,
+      "icon": "@aetherial"
+    },
+    {
+      "id": "lunacy",
+      "class_name": "@StatusEffectLunacyState",
+      "names": {
+        "english": "Lunacy",
+        "chinese": ""
+      },
+      "stackable_names": {
+        "english": "<nobr>Lunacy {0}</nobr>",
+        "chinese": ""
+      },
+      "card_tooltips": {
+        "english": "During <b>Full Moon</b>, +[codeint0][attack] per stack.<br>Decreases after combat during New Moon.",
+        "chinese": ""
+      },
+      "character_tooltips": {
+        "english": "During <b>Full Moon</b>, +[codeint0][attack] (+[codeint1][attack] per stack). <br>Decreases after combat during New Moon.",
+        "chinese": ""
+      },
+      "replacement_texts": {
+        "english": "<b>Lunacy</b>",
+        "chinese": ""
+      },
+      "notifications": {
+        "english": "Lunacy",
+        "chinese": ""
+      },
+      "display_category": "positive",
+      "trigger_stage": "on_pre_character_trigger",
+      "is_stackable": true,
+      "is_propagatable": true,
+      "remove_when_triggered": true,
+      "exclude_hero_propagation": false,
+      "param_int": 4,
+      "icon": "@lunacy"
+    },
+    {
+      "id": "soulburn",
+      "class_name": "@StatusEffectSoulburnState",
+      "names": {
+        "english": "Soulburn",
+        "chinese": ""
+      },
+      "stackable_names": {
+        "english": "<nobr>Soulburn {0}</nobr>",
+        "chinese": ""
+      },
+      "card_tooltips": {
+        "english": "After attacking Soulburn deals damage for each destinct debuff on the attacker. <br>decreases upon activation.",
+        "chinese": ""
+      },
+      "character_tooltips": {
+        "english": "After attacking it takes damage for each destinct debuff on this unit. <br>decreases upon activation.",
+        "chinese": ""
+      },
+      "replacement_texts": {
+        "english": "<b>Soulburn</b>",
+        "chinese": ""
+      },
+      "notifications": {
+        "english": "Soulburn",
+        "chinese": ""
+      },
+      "display_category": "negative",
+      "trigger_stage": "on_post_attacking",
+      "is_stackable": true,
+      "is_propagatable": true,
+      "remove_when_triggered": true,
+      "exclude_hero_propagation": false,
+      "param_int": 1,
+      "icon": "@soulburn"
+    },
+    {
+      "id": "cleric",
+      "class_name": "@StatusEffectClericState",
+      "names": {
+        "english": "Cleric",
+        "chinese": ""
+      },
+      "stackable_names": {
+        "english": "<nobr>Cleric</nobr>",
+        "chinese": ""
+      },
+      "card_tooltips": {
+        "english": "Does not attack during combat.",
+        "chinese": ""
+      },
+      "character_tooltips": {
+        "english": "Does not attack during combat.",
+        "chinese": ""
+      },
+      "replacement_texts": {
+        "english": "<b>Soulburn</b>",
+        "chinese": ""
+      },
+      "notifications": {
+        "english": "Soulburn",
+        "chinese": ""
+      },
+      "display_category": "persistent",
+      "trigger_stage": "on_pre_attacking",
+      "is_stackable": false,
+      "is_propagatable": false,
+      "remove_when_triggered": false,
+      "exclude_hero_propagation": false,
+      "param_int": 1,
+      "icon": "@soulburn"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "aetherial",
+      "path": "textures/aetherial_white.png"
+    },
+    {
+      "id": "lunacy",
+      "path": "textures/lunacy_white.png"
+    },
+    {
+      "id": "soulburn",
+      "path": "textures/soulburn_white.png"
+    }
+  ],
+  "atlas_icons": [
+    {
+      "id": "aetherial",
+      "path": "textures/aetherial_black.png"
+    },
+    {
+      "id": "lunacy",
+      "path": "textures/lunacy_black.png"
+    },
+    {
+      "id": "soulburn",
+      "path": "textures/soulburn_black.png"
+    }
+  ]
+}

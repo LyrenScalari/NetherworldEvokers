@@ -1,0 +1,103 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "classes": [
+    {
+      "id": "ClassEvoker",
+      "titles": {
+        "english": "Netherworld Evokers",
+        "chinese": ""
+      },
+      "descriptions": {
+        "english": "Rally the stewards of the veil between life and death.",
+        "chinese": ""
+      },
+      "subclass_descriptions": {
+        "english": "Rally the stewards of the veil between life and death.",
+        "chinese": ""
+      },
+      "icons": {
+        "small": "@EvokerIconSmall",
+        "medium": "@EvokerIconRegular",
+        "large": "@EvokerIconLarge",
+        "silhouette": "@EvokerSilhouette"
+      },
+      "card_draft_icon": "@CardDraftIcon",
+      "class_select_character_displays": [
+        "@ChampionAClassDisplayCharacterArt"
+      ],
+      "card_style": "@BasicClanCardStyle",
+      "ui_color": {
+        "r": 1,
+        "g": 1,
+        "b": 1
+      },
+      "ui_color_dark": {
+        "r": 0.75,
+        "g": 0.75,
+        "b": 0.75
+      },
+      "ui_gradient": [
+        {
+          "time": 0.0,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        },
+        {
+          "time": 1.0,
+          "color": {
+            "r": 0.75,
+            "g": 0.75,
+            "b": 0.75
+          }
+        }
+      ],
+      "champions": [
+        {
+          "id": "SilverEvokerChampion",
+          "card_data": "@Silver",
+          "starter_card": "@SpiritButterfly",
+          "upgrade_tree": [
+            [
+              "@upg_Psychopomp1",
+              "@upg_Psychopomp2",
+              "@upg_Psychopomp3"
+            ],
+            [
+              "@upg_VeilWatcher1",
+              "@upg_VeilWatcher2",
+              "@upg_VeilWatcher3"
+            ]
+          ],
+          "icon": "@ChampionAIcon",
+          "locked_icon": "@ChampionALockedIcon",
+          "portrait": "@ChampionAPortrait"
+        }
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "BasicClanSmallIcon",
+      "path": "textures/icons/BasicClanSmallIcon.png"
+    },
+    {
+      "id": "BasicClanMediumIcon",
+      "path": "textures/icons/BasicClanMediumIcon.png"
+    },
+    {
+      "id": "BasicClanLargeIcon",
+      "path": "textures/icons/BasicClanLargeIcon.png"
+    },
+    {
+      "id": "BasicClanSilhouetteIcon",
+      "path": "textures/icons/BasicClanSilhouetteIcon.png"
+    },
+    {
+      "id": "CardDraftIcon",
+      "path": "textures/icons/BasicClanCardDraft.png"
+    }
+  ]
+}
