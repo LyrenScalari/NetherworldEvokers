@@ -17,7 +17,7 @@
       "extensions": [
         {
           "enhancer": {
-            "class": "@ClassBasic",
+            "class": "@ClassEvoker",
             "pools": ["UnitUpgradePoolCommon"],
             "rarity": "common"
           }

@@ -55,7 +55,7 @@ namespace NetherworldEvokers.Plugin
                         "json/units/spirit_butterfly.json",
                         "json/units/kitsune_spirit.json",
                         "json/units/moonblighted_outcast.json",
-                        "json/spells/FeralRage.json",
+                        "json/spells/FeralRage.json"
                     );
                 }
             );

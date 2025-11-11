@@ -7,7 +7,31 @@ namespace NetherworldEvokers.StatusEffects
         
         public override bool TestTrigger(InputTriggerParams inputTriggerParams, OutputTriggerParams outputTriggerParams, ICoreGameManagers coreGameManagers)
         {
-            return inputTriggerParams.triggerType == Triggers.OnSoulburn;
+           if (inputTriggerParams.attacked == null)
+            {
+                return false;
+            }
+            if (inputTriggerParams.attacker == null)
+            {
+                return false;
+            }
+            if (inputTriggerParams.attacker.PreviewMode)
+            {
+                return false;
+            }
+            outputTriggerParams.damage = inputTriggerParams.damage;
+            if (inputTriggerParams.damage > 0)
+            {
+                if (inputTriggerParams.damageType == Damage.Type.DirectAttack)
+                {
+                    return true;
+                }
+                if (inputTriggerParams.damageSourceCard != null && inputTriggerParams.damageSourceCard.IsUnitAbility())
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         protected override IEnumerator OnTriggered(InputTriggerParams inputTriggerParams, OutputTriggerParams outputTriggerParams, ICoreGameManagers coreGameManagers)
@@ -17,7 +41,7 @@ namespace NetherworldEvokers.StatusEffects
             {
                 yield break;
             }
-            int SoulburnStacks = character.GetStatusEffectStacks(StatusId);
+            int SoulburnStacks = character.GetStatusEffectStacks(GetStatusId());
             CoreSignals.DamageAppliedPlaySound.Dispatch(Damage.Type.Corruption);
             yield return coreGameManagers.GetCombatManager().ApplyDamageToTarget(GetDamageAmount(SoulburnStacks*character.GetNumberUniqueStatusEffectsInCategory(StatusEffectData.DisplayCategory.Negative, true)), character, new CombatManager.ApplyDamageToTargetParameters
             {

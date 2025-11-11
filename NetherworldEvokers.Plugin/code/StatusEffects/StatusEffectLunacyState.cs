@@ -16,7 +16,7 @@ namespace NetherworldEvokers.StatusEffects
             {
                 yield break;
             }
-            int LunacyStacks = character.GetStatusEffectStacks(StatusId);
+            int LunacyStacks = character.GetStatusEffectStacks(GetStatusId());
             if (inputTriggerParams.triggerType == CharacterTriggerData.Trigger.OnMoonLit)
             {
                 character.BuffDamage(DamageValue(LunacyStacks), null, fromStatusEffect: true);
@@ -62,7 +62,7 @@ namespace NetherworldEvokers.StatusEffects
 
         public override int GetMagnitudePerStack()
         {
-            return GetParamInt() + relicManager.GetModifiedStatusMagnitudePerStack(StatusId, GetAssociatedCharacter().GetTeamType());
+            return GetParamInt() + relicManager.GetModifiedStatusMagnitudePerStack(GetStatusId(), GetAssociatedCharacter().GetTeamType());
         }
     }
 }
